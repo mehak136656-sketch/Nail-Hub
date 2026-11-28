@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "Nail Hub by Mehak",
+    "email": "mehak136656@gmail.com",
+    "whatsappUrl": "https://wa.me/15035550192?text=Hi%20Mehak%2C%20I%20would%20like%20a%20product%20recommendation%20from%20Nail%20Hub.",
+    "address": "Atelier 4B, Pearl District Beauty Row, Portland, OR 97209",
+    "mapsUrl": "https://maps.google.com/?q=Pearl+District+Portland+OR",
+    "hours": "Tuesday – Saturday · 10:00 AM – 7:00 PM"
+  },
+  "testimonials": [
+    {
+      "name": "Ananya Sharma",
+      "role": "Bridal Nail Artist, Studio Velvet",
+      "quote": "Switching to the Aura 48W Cordless Lamp and Silk Rubber Base cut my infill prep time by 20 minutes per client with zero heat spikes.",
+      "outcome": "21-day chip-free bridal retention across 40+ sets"
+    },
+    {
+      "name": "Claire Bennett",
+      "role": "DIY Gel Enthusiast, Seattle",
+      "quote": "I took the 10-step consultation before buying my first gel kit. It paired the Sheer Rose Trio with the exact lamp and brushes I needed.",
+      "outcome": "First salon-smooth French manicure at home"
+    },
+    {
+      "name": "Riya Patel",
+      "role": "Senior Nail Technician, Lumina Salon",
+      "quote": "The 000 and 00 fine-liner brushes hold crisp gel tension without splaying, even after months of daily micro-floral detailing.",
+      "outcome": "Consistent crisp linework on short almond tips"
+    }
+  ],
+  "inspirationStyles": [
+    {
+      "title": "Milky Rose French",
+      "note": "Sheer Rose Quartz base + 000 fine-liner ivory tips",
+      "category": "Gel Nail Polishes"
+    },
+    {
+      "title": "Glazed Aurora Chrome",
+      "note": "Soft-gel almond extensions + Aurora Pearl powder",
+      "category": "Nail Extensions"
+    },
+    {
+      "title": "Velvet Mulberry Cat-Eye",
+      "note": "Dual-magnet shimmer pull over Deep Mulberry Plum",
+      "category": "Gel Nail Polishes"
+    },
+    {
+      "title": "Minimalist Micro Florals",
+      "note": "Precision 00 brush detailing sealed with Glass Top Coat",
+      "category": "Nail Art Brushes"
+    }
+  ]
+}

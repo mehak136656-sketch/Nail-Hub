@@ -1,0 +1,72 @@
+{
+  "totalSteps": 10,
+  "experienceOptions": [
+    {
+      "value": "Beginner",
+      "desc": "Just starting out with gel polish or simple at-home manicures."
+    },
+    {
+      "value": "Intermediate",
+      "desc": "Comfortable prepping nails, curing layers, and trying nail art."
+    },
+    {
+      "value": "Professional",
+      "desc": "Working nail artist or salon owner seeking studio reliability."
+    }
+  ],
+  "productInterestOptions": [
+    "Nail art tools",
+    "Gel polish",
+    "Nail extensions",
+    "Nail care",
+    "Complete nail art kits"
+  ],
+  "styleOptions": [
+    "Minimal",
+    "French tips",
+    "Chrome",
+    "Cat-eye",
+    "Glitter",
+    "Floral",
+    "Ombre"
+  ],
+  "budgetOptions": [
+    "Under $35",
+    "$35 - $75",
+    "$75 - $150",
+    "$150+"
+  ],
+  "ownedOptions": [
+    "UV/LED Nail Lamp",
+    "Base & Top Coat",
+    "Gel Polish Colors",
+    "Fine-Liner Brushes",
+    "Nail Extensions & Glue",
+    "Cuticle Care Oil",
+    "None yet"
+  ],
+  "shapeOptions": [
+    "Almond",
+    "Square",
+    "Coffin",
+    "Oval",
+    "Stiletto"
+  ],
+  "lengthOptions": [
+    "Short",
+    "Medium",
+    "Long"
+  ],
+  "paletteOptions": [
+    "Sheer Nudes & Milky Rose",
+    "Deep Berry & Mulberry",
+    "Iridescent Pearl & Chrome",
+    "Classic French & Ivory",
+    "Editorial Jewel Tones"
+  ],
+  "audienceOptions": [
+    "Beginners",
+    "Professionals",
+    "Both"
+  ]
+}

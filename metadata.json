@@ -1,0 +1,6 @@
+{
+  "name": "Nail Hub by Mehak",
+  "description": "Luxury nail art products, salon-grade gel polishes, UV/LED curing lamps, and personalized nail preference consultations by Mehak.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

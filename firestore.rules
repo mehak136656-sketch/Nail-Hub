@@ -1,0 +1,277 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'mehak136656@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name', 'slug', 'category', 'shortDescription', 'description',
+          'price', 'rating', 'reviewCount', 'inStock', 'featured', 'bestSeller',
+          'experienceLevels', 'styles', 'nailShapes', 'variants', 'images',
+          'specifications', 'usageInstructions', 'compatibilityNotes',
+          'compatibleCategories', 'complementaryProductIds', 'relatedProductIds',
+          'tags', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'slug', 'category', 'shortDescription', 'description',
+          'price', 'rating', 'reviewCount', 'inStock', 'featured', 'bestSeller',
+          'experienceLevels', 'styles', 'nailShapes', 'variants', 'images',
+          'svgIllustration', 'specifications', 'usageInstructions', 'compatibilityNotes',
+          'compatibleCategories', 'complementaryProductIds', 'relatedProductIds',
+          'tags', 'createdAt', 'updatedAt'
+        ]) &&
+        isNonEmptyString(data.name, 2, 120) &&
+        isNonEmptyString(data.slug, 2, 120) &&
+        data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.category in [
+          'Nail Art Brushes',
+          'UV/LED Nail Lamps',
+          'Gel Nail Polishes',
+          'Nail Extensions',
+          'Nail Art Accessories',
+          'Nail Care Products',
+          'Nail Tools'
+        ] &&
+        isNonEmptyString(data.shortDescription, 5, 260) &&
+        isNonEmptyString(data.description, 10, 2000) &&
+        (data.price is int || data.price is float) && data.price > 0 && data.price <= 10000 &&
+        (data.rating is int || data.rating is float) && data.rating >= 0 && data.rating <= 5 &&
+        data.reviewCount is int && data.reviewCount >= 0 &&
+        data.inStock is bool &&
+        data.featured is bool &&
+        data.bestSeller is bool &&
+        isStringList(data.experienceLevels, 5) &&
+        isStringList(data.styles, 10) &&
+        isStringList(data.nailShapes, 8) &&
+        isStringList(data.variants, 15) &&
+        isStringList(data.images, 6) &&
+        (!('svgIllustration' in data) || isNonEmptyString(data.svgIllustration, 1, 60)) &&
+        isStringList(data.specifications, 12) &&
+        isNonEmptyString(data.usageInstructions, 5, 1500) &&
+        isNonEmptyString(data.compatibilityNotes, 5, 500) &&
+        isStringList(data.compatibleCategories, 8) &&
+        isStringList(data.complementaryProductIds, 8) &&
+        isStringList(data.relatedProductIds, 8) &&
+        isStringList(data.tags, 10) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConsultation(data) {
+      return data.keys().hasAll([
+          'sessionId', 'userId', 'experienceLevel', 'productInterests', 'preferredStyles',
+          'budgetTier', 'ownedProducts', 'nailShape', 'nailLength',
+          'colorPalette', 'recommendationAudience', 'recommendedProductIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId', 'userId', 'experienceLevel', 'productInterests', 'preferredStyles',
+          'budgetTier', 'ownedProducts', 'targetProductId', 'nailShape', 'nailLength',
+          'colorPalette', 'recommendationAudience', 'recommendedProductIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isNonEmptyString(data.sessionId, 24, 128) &&
+        data.sessionId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        (data.userId == null || isNonEmptyString(data.userId, 1, 128)) &&
+        data.experienceLevel in ['Beginner', 'Intermediate', 'Professional'] &&
+        isStringList(data.productInterests, 8) &&
+        isStringList(data.preferredStyles, 10) &&
+        data.budgetTier in ['Under $35', '$35 - $75', "$75 - $150", '$150+'] &&
+        isStringList(data.ownedProducts, 10) &&
+        (!('targetProductId' in data) || data.targetProductId == null || isNonEmptyString(data.targetProductId, 1, 128)) &&
+        data.nailShape in ['Almond', 'Square', 'Coffin', 'Oval', 'Stiletto'] &&
+        data.nailLength in ['Short', 'Medium', 'Long'] &&
+        data.colorPalette in [
+          'Sheer Nudes & Milky Rose',
+          'Deep Berry & Mulberry',
+          'Iridescent Pearl & Chrome',
+          'Classic French & Ivory',
+          'Editorial Jewel Tones'
+        ] &&
+        data.recommendationAudience in ['Beginners', 'Professionals', 'Both'] &&
+        isStringList(data.recommendedProductIds, 12) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'email', 'subject', 'message', 'productInterest', 'status', 'adminNotes', 'createdAt', 'updatedAt']) &&
+        isNonEmptyString(data.name, 2, 100) &&
+        isNonEmptyString(data.email, 5, 150) &&
+        isNonEmptyString(data.subject, 2, 160) &&
+        isNonEmptyString(data.message, 10, 2000) &&
+        (!('productInterest' in data) || (data.productInterest is string && data.productInterest.size() <= 120)) &&
+        data.status in ['new', 'reviewed', 'resolved'] &&
+        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['productId', 'userId', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        data.keys().hasOnly(['productId', 'userId', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        isValidId(data.productId) &&
+        isValidId(data.userId) &&
+        isNonEmptyString(data.authorName, 2, 80) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isNonEmptyString(data.comment, 5, 800) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        isNonEmptyString(data.email, 5, 150) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 0. Connection health check document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // 1. Products (Public Storefront Catalog; Admin-only Writes)
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isValidId(productId) &&
+        isAdmin() &&
+        isValidProduct(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(productId) &&
+        isAdmin() &&
+        isValidProduct(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // 2. Customer Consultation Preferences (No PII; Session-scoped or Authenticated Owner)
+    match /consultations/{consultationId} {
+      allow get: if isValidId(consultationId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        (existing().userId == null && consultationId.size() >= 24 && existing().sessionId == consultationId)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(consultationId) &&
+        consultationId.size() >= 24 &&
+        isValidConsultation(incoming()) &&
+        incoming().sessionId == consultationId &&
+        (incoming().userId == null || (isVerifiedUser() && incoming().userId == request.auth.uid)) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(consultationId) &&
+        isValidConsultation(incoming()) &&
+        incoming().sessionId == existing().sessionId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'userId', 'experienceLevel', 'productInterests', 'preferredStyles',
+          'budgetTier', 'ownedProducts', 'targetProductId', 'nailShape',
+          'nailLength', 'colorPalette', 'recommendationAudience',
+          'recommendedProductIds', 'updatedAt'
+        ]) && (
+          isAdmin() ||
+          (isVerifiedUser() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid) ||
+          (existing().userId == null && consultationId.size() >= 24 && (
+            incoming().userId == null || (isVerifiedUser() && incoming().userId == request.auth.uid)
+          ))
+        );
+      allow delete: if isValidId(consultationId) && isAdmin();
+    }
+
+    // 3. Enquiries (PII Isolated: Visitors create; Only Admin reads/updates/deletes)
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().status == 'new' &&
+        !('adminNotes' in incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId) &&
+        isAdmin() &&
+        isValidEnquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // 4. Reviews (Public Read; Verified Author Create & Delete; Admin Delete)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isValidId(reviewId) &&
+        isVerifiedUser() &&
+        isValidReview(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/products/$(incoming().productId));
+      allow update: if false;
+      allow delete: if isValidId(reviewId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().userId == request.auth.uid)
+      );
+    }
+
+    // 5. Admins Registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || (isSignedIn() && request.auth.uid == uid));
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) &&
+        isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

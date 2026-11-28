@@ -1,0 +1,393 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A nail art or beauty product offered by Nail Hub by Mehak.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the product"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-safe slug"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Nail Art Brushes",
+            "UV/LED Nail Lamps",
+            "Gel Nail Polishes",
+            "Nail Extensions",
+            "Nail Art Accessories",
+            "Nail Care Products",
+            "Nail Tools"
+          ],
+          "description": "Primary product category"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 260,
+          "description": "Brief summary for catalog cards"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "description": "Full product narrative description"
+        },
+        "price": {
+          "type": "number",
+          "description": "Product price in USD"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average customer rating from 0 to 5"
+        },
+        "reviewCount": {
+          "type": "integer",
+          "description": "Number of customer reviews"
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Availability flag"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether highlighted on homepage featured section"
+        },
+        "bestSeller": {
+          "type": "boolean",
+          "description": "Whether highlighted in best sellers"
+        },
+        "experienceLevels": {
+          "type": "array",
+          "description": "Suitable skill levels (Beginner, Intermediate, Professional)"
+        },
+        "styles": {
+          "type": "array",
+          "description": "Nail styles supported by this product"
+        },
+        "nailShapes": {
+          "type": "array",
+          "description": "Compatible nail shapes"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available shades, tips, or sizes"
+        },
+        "images": {
+          "type": "array",
+          "description": "Product image paths or URLs"
+        },
+        "svgIllustration": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional fallback bespoke illustration key"
+        },
+        "specifications": {
+          "type": "array",
+          "description": "Technical specifications list"
+        },
+        "usageInstructions": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500,
+          "description": "Step-by-step application or usage guide"
+        },
+        "compatibilityNotes": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Compatibility summary with lamps, bases, or gels"
+        },
+        "compatibleCategories": {
+          "type": "array",
+          "description": "Categories that pair well with this product"
+        },
+        "complementaryProductIds": {
+          "type": "array",
+          "description": "Explicit complementary product IDs"
+        },
+        "relatedProductIds": {
+          "type": "array",
+          "description": "Related alternative or sibling product IDs"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Searchable tags"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "shortDescription",
+        "description",
+        "price",
+        "rating",
+        "reviewCount",
+        "inStock",
+        "featured",
+        "bestSeller",
+        "experienceLevels",
+        "styles",
+        "nailShapes",
+        "variants",
+        "images",
+        "specifications",
+        "usageInstructions",
+        "compatibilityNotes",
+        "compatibleCategories",
+        "complementaryProductIds",
+        "relatedProductIds",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Customer nail preference questionnaire responses without unnecessary PII.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Professional"]
+        },
+        "productInterests": {
+          "type": "array"
+        },
+        "preferredStyles": {
+          "type": "array"
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["Under $35", "$35 - $75", "$75 - $150", "$150+"]
+        },
+        "ownedProducts": {
+          "type": "array"
+        },
+        "targetProductId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "nailShape": {
+          "type": "string",
+          "enum": ["Almond", "Square", "Coffin", "Oval", "Stiletto"]
+        },
+        "nailLength": {
+          "type": "string",
+          "enum": ["Short", "Medium", "Long"]
+        },
+        "colorPalette": {
+          "type": "string",
+          "enum": [
+            "Sheer Nudes & Milky Rose",
+            "Deep Berry & Mulberry",
+            "Iridescent Pearl & Chrome",
+            "Classic French & Ivory",
+            "Editorial Jewel Tones"
+          ]
+        },
+        "recommendationAudience": {
+          "type": "string",
+          "enum": ["Beginners", "Professionals", "Both"]
+        },
+        "recommendedProductIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "experienceLevel",
+        "productInterests",
+        "preferredStyles",
+        "budgetTier",
+        "ownedProducts",
+        "nailShape",
+        "nailLength",
+        "colorPalette",
+        "recommendationAudience",
+        "recommendedProductIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer contact or consultation enquiry submitted via the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "productInterest": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer product review.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "userId",
+        "authorName",
+        "rating",
+        "comment",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted administrator account document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of Nail Hub by Mehak products; admin writable."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Customer preference profiles keyed by unguessable session ID or user UID; no PII."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries; visitors can submit, only admins can read or update."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews linked to valid products."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry for RBAC."
+    }
+  }
+}
